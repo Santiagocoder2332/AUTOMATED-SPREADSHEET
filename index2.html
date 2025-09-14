@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl"
+      crossorigin="anonymous"
+    />
+    <script src="jspdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/signaturepad@2.3.2/dist/signaturepad.min.js"></script>
+    <script src="app.js"></script>
+    <script>
+      function adjustFontSize(element) {
+        let maxFontSize = 16;
+        let minFontSize = 8;
+        let charCount = element.value.length;
+        let newFontSize = maxFontSize - Math.floor(charCount / 12);
+        element.style.fontSize = Math.max(minFontSize, newFontSize) + "px";
+      }
+    </script>
+    <script>
+
+      
+
+       
+
+      function adjustFontSize(element) {
+        let maxFontSize = 16;
+        let minFontSize = 8;
+        let charCount = element.value.length;
+        let newFontSize = maxFontSize - Math.floor(charCount / 12);
+        element.style.fontSize = Math.max(minFontSize, newFontSize) + "px";
+        if (charCount >= 355) {
+          alert(
+            "Se ha alcanzado la cantidad máxima de caracteres permitidos. El límite es de 340 caracteres."
+          );
+          element.value = element.value.substring(0, 36);
+        }
+      }
+    </script>
+
+    <style>
+      
+
+    .alerta-importante {
+        border: 2px solid red; /* Borde rojo */
+        padding: 15px; /* Espacio interno */
+        border-radius: 5px; /* Bordes redondeados */
+        background-color: #fff0f0; /* Color de fondo suave */
+        margin: 20px 0; /* Margen superior e inferior */
+        font-weight: bold; /* Texto en negrita */
+    }
+
+      /* Cambiar el color y agregar sombra en el enfoque del input */
+      input[type="text"] {
+        
+          border-radius: 5px; /* Bordes redondeados */
+          padding: 10px; /* Espacio interno */
+          font-size: 16px; /* Tamaño de la fuente en los inputs */
+          background-color: #f0fff2; /* Color de fondo */
+      }
+
+      /* Estilo al hacer foco en el input */
+      input[type="text"]:focus {
+          border-color: #28a787; /* Cambia el color del borde al hacer foco */
+          box-shadow: 0 0 5px rgba(40, 167, 69, 0.5); /* Agrega sombra suave alrededor del input */
+      }
+    </style>
+
+  </head>
+
+  <body>
+    <div class="container mt-4">
+      <div class="row">
+        <div class="col-md-8 offset-md-2">
+          <h3>7. PLANIFICACION DIARIA DE SEGURIDAD Y AMBIENTE</h3>
+          <p>
+            Esta sección debe ser diligenciada en el sitio de trabajo y firmada
+            por el personal autorizado para esta labor
+          </p>
+          <hr />
+          <form id="form">
+            
+ 
+    
+            <!-- Campo pequeño para la FECHA -->
+              <div class="mb-3 row">
+                <div class="col-md-6">
+                    <label for="fecha" class="form-label">FECHA</label>
+                    <input type="text" class="form-control" id="fecha" />
+                </div>
+            </div>
+
+            <!-- Campo pequeño para el CODIGO -->
+            <div class="mb-3 row">
+                <div class="col-md-6">
+                    <label for="codigo" class="form-label">CÓDIGO</label>
+                    <input type="text" class="form-control" id="codigo" />
+                </div>
+            </div>
+
+            <!-- Campo pequeño para la VERSION -->
+            <div class="mb-3 row">
+                <div class="col-md-6">
+                    <label for="version" class="form-label">VERSIÓN</label>
+                    <input type="text" class="form-control" id="version" />
+                </div>
+            </div>
+
+            <!-- Campo pequeño para la PAGINA -->
+            <div class="mb-3 row">
+                <div class="col-md-6">
+                    <label for="pagina" class="form-label">PÁGINA</label>
+                    <input type="text" class="form-control" id="pagina" />
+                </div>
+            </div>
+            <!-- Cuadro de texto para describir la actividad -->
+            <div class="mb-3">
+              <label for="Actividad" class="form-label"
+                >DESCRIBA LA ACTIVIDAD A REALIZAR</label
+              >
+              <input type="text" class="form-control" id="actividad" />
+                        
+            </div>
+            <p>DESCRIBA BREVEMENTE LA ACTIVIDAD A REALIZAR:</p>
+
+                      <!-- Campo pequeño para la HORA -->
+              <div class="mb-3 row">
+                <div class="col-md-6">
+                    <label for="hora" class="form-label">HORA</label>
+                    <input type="text" class="form-control" id="hora" />
+                </div>
+            </div>
+
+            <!-- Pregunta sobre certificación para trabajo seguro en alturas -->
+            <div class="mb-3 row">
+                <div class="col-md-6">
+                    <label for="certificacion" class="form-label">
+                        ¿CUENTA CON CERTIFICACION PARA TRABAJO EN ALTURAS (SI - NO)?
+                    </label>
+                    <input type="text" class="form-control" id="certificacion" />
+                </div>
+            </div>
+
+            <!-- Cuadro de texto para describir la altura de la actividad -->
+            <div class="mb-3 row">
+                <div class="col-md-6">
+                    <label for="altura" class="form-label">
+                        ALTURA A LA CUAL SE VA A REALIZAR LA ACTIVIDAD
+                    </label>
+                    <input type="text" class="form-control" id="altura" />
+                </div>
+            </div>
+            <!-- Opción de selección entre Rural y Urbano -->
+            <div class="mb-3 text-center">
+              <label for="zona" class="form-label">ZONA </label>
+              <div class="d-flex justify-content-center">
+                  <div class="form-check me-3">
+                      <input class="form-check-input" type="checkbox" name="zona" id="zonaRural" value="Rural" />
+                      <label class="form-check-label" for="zonaRural">Rural</label>
+                  </div>
+                  <div class="form-check">
+                      <input class="form-check-input" type="checkbox" name="zona" id="zonaUrbano" value="Urbano" />
+                      <label class="form-check-label" for="zonaUrbano">Urbano</label>
+                  </div>
+              </div>
+            </div>
+
+            <!-- Sistema de acceso a utilizar -->
+            <div class="mb-3 text-center">
+              <label class="form-label">SISTEMA DE ACCESO A UTILIZAR (seleccione una o más opciones)</label>
+              <div class="d-flex justify-content-center">
+                  <div class="form-check me-3">
+                      <input class="form-check-input" type="checkbox" name="sistema" id="sistemaGrua" value="Grua" />
+                      <label class="form-check-label" for="sistemaGrua">Grúa con canasta</label>
+                  </div>
+                  <div class="form-check me-3">
+                      <input class="form-check-input" type="checkbox" name="sistema" id="sistemaEscalera" value="Escalera" />
+                      <label class="form-check-label" for="sistemaEscalera">Escalera dieléctrica</label>
+                  </div>
+                  <div class="form-check me-3">
+                      <input class="form-check-input" type="checkbox" name="sistema" id="sistemaPretales" value="Pretales" />
+                      <label class="form-check-label" for="sistemaPretales">Pretales</label>
+                  </div>
+                  <div class="form-check">
+                      <input class="form-check-input" type="checkbox" name="sistema" id="sistemaOtro" value="Otro" />
+                      <label class="form-check-label" for="sistemaOtro">Otro</label>
+                  </div>
+              </div>
+
+            <!-- Cuadro de texto para escribir otro -->
+            <div class="mb-3">
+              <label for="otro-cual" class="form-label">EN CASO DE OTRO, ESCRIBA CUAL:</label>
+              <input type="text" class="form-control" id="otro" />
+            </div>
+
+            <div class="alerta-importante">
+              <p>
+                  IMPORTANTE: SI LA ACTIVIDAD SE CONSIDERA COMO TRABAJO EN LAS ALTURAS (1.5 METROS) 
+                  Y NO HAY POR LO MENOS DOS TRABAJADORES CERTIFICADOS Y CON TODOS SUS EQUIPOS DE 
+                  PROTECCIÓN CONTRA CAÍDAS ACORDE AL SISTEMA DE ACCESO A UTILIZAR (ARNÉS, ESLINGA 
+                  DE POSICIONAMIENTO, ESLINGA DE RESTRICCIÓN O ESLINGA EN Y) PARA HACER ESTA ACTIVIDAD,
+                   ABSTÉNGASE DE REALIZAR EL TRABAJO Y REPORTE AL JEFE DE INMEDIATO
+              </p>
+          </div>
+
+            <h3>8. ANÁLISIS DE RIESGO Y AMBIENTE</h3>
+            <h4>EVALUAR EL RIESGO</h4>
+            <p>
+              Clasificación del Riesgo en Seguridad y Ambiente de acuerdo a la
+              severidad.
+            </p>
+
+            <h5>Barreras a implementar</h5>
+
+            <!-- Tabla para el paso a paso de la actividad -->
+            <!-- He agregado IDs únicos a cada textarea en la tabla de "Análisis de Riesgo y Ambiente" -->
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>PASO A PASO DE LA ACTIVIDAD</th>
+                  <th>RIESGO POTENCIAL EN SEGURIDAD Y AMBIENTE</th>
+                  <th>NIVEL(A.M)</th>
+                  <th>BARRERAS DE CONTROL</th>
+                  <th>BARRERAS DE SEGURIDAD</th>
+                  <th>BARRERAS DE SOPORTE</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Primera fila -->
+                <tr>
+                  <td>
+                    <textarea
+                      id="paso1actividad"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="10"
+                      maxlength="340"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso1riesgo1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                    <textarea
+                      id="paso1riesgo2"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                    <textarea
+                      id="paso1riesgo3"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso1nivel1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                    <textarea
+                      id="paso1nivel2"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                    <textarea
+                      id="paso1nivel3"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso1control1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 300px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                    <textarea
+                    id="paso1control2"
+                    class="form-control"
+                    style="
+                      resize: none;
+                      font-size: 12px;
+                      width: 300px;
+                      height: auto;
+                      overflow: hidden;
+                    "
+                    rows="3"
+                    maxlength="100"
+                  ></textarea>
+                  <textarea
+                  id="paso1control3"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso1seguridad1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 300px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                    <textarea
+                    id="paso1seguridad2"
+                    class="form-control"
+                    style="
+                      resize: none;
+                      font-size: 12px;
+                      width: 300px;
+                      height: auto;
+                      overflow: hidden;
+                    "
+                    rows="3"
+                    maxlength="100"
+                  ></textarea>
+                  <textarea
+                  id="paso1seguridad3"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                  id="paso1soporte1"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                <textarea
+                id="paso1soporte2"
+                class="form-control"
+                style="
+                  resize: none;
+                  font-size: 12px;
+                  width: 300px;
+                  height: auto;
+                  overflow: hidden;
+                "
+                rows="3"
+                maxlength="100"
+              ></textarea>
+              <textarea
+                  id="paso1soporte3"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                  </td>
+                </tr>
+                <!-- Segunda fila -->
+                <tr>
+                  <td>
+                    <textarea
+                      id="paso2actividad"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="10"
+                      maxlength="340"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso2riesgo1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+
+                    <textarea
+                      id="paso2riesgo2"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+
+                    <textarea
+                      id="paso2riesgo3"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso2nivel1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                    <textarea
+                      id="paso2nivel2"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                    <textarea
+                      id="paso2nivel3"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso2control1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 300px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                    <textarea
+                    id="paso2control2"
+                    class="form-control"
+                    style="
+                      resize: none;
+                      font-size: 12px;
+                      width: 300px;
+                      height: auto;
+                      overflow: hidden;
+                    "
+                    rows="3"
+                    maxlength="100"
+                  ></textarea>
+                  <textarea
+                  id="paso2control3"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso2seguridad1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 300px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                    <textarea
+                    id="paso2seguridad2"
+                    class="form-control"
+                    style="
+                      resize: none;
+                      font-size: 12px;
+                      width: 300px;
+                      height: auto;
+                      overflow: hidden;
+                    "
+                    rows="3"
+                    maxlength="100"
+                  ></textarea>
+                  <textarea
+                  id="paso2seguridad3"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                  id="paso2soporte1"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                <textarea
+                id="paso2soporte2"
+                class="form-control"
+                style="
+                  resize: none;
+                  font-size: 12px;
+                  width: 300px;
+                  height: auto;
+                  overflow: hidden;
+                "
+                rows="3"
+                maxlength="100"
+              ></textarea>
+              <textarea
+                  id="paso2soporte3"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                  </td>
+                </tr>
+                <!-- Tercera fila -->
+                <tr>
+                  <td>
+                    <textarea
+                      id="paso3actividad"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="10"
+                      maxlength="340"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso3riesgo1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+
+                    <textarea
+                      id="paso3riesgo2"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+
+                    <textarea
+                      id="paso3riesgo3"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso3nivel1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                    <textarea
+                      id="paso3nivel2"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                    <textarea
+                      id="paso3nivel3"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso3control1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 300px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                    <textarea
+                    id="paso3control2"
+                    class="form-control"
+                    style="
+                      resize: none;
+                      font-size: 12px;
+                      width: 300px;
+                      height: auto;
+                      overflow: hidden;
+                    "
+                    rows="3"
+                    maxlength="100"
+                  ></textarea>
+                  <textarea
+                  id="paso3control3"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                    id="paso3seguridad1"
+                    class="form-control"
+                    style="
+                      resize: none;
+                      font-size: 12px;
+                      width: 300px;
+                      height: auto;
+                      overflow: hidden;
+                    "
+                    rows="3"
+                    maxlength="100"
+                  ></textarea>
+                  <textarea
+                  id="paso3seguridad2"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                <textarea
+                id="paso3seguridad3"
+                class="form-control"
+                style="
+                  resize: none;
+                  font-size: 12px;
+                  width: 300px;
+                  height: auto;
+                  overflow: hidden;
+                "
+                rows="3"
+                maxlength="100"
+              ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                  id="paso3soporte1"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                <textarea
+                id="paso3soporte2"
+                class="form-control"
+                style="
+                  resize: none;
+                  font-size: 12px;
+                  width: 300px;
+                  height: auto;
+                  overflow: hidden;
+                "
+                rows="3"
+                maxlength="100"
+              ></textarea>
+              <textarea
+                  id="paso3soporte3"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                  </td>
+                </tr>
+                <!-- Cuarta fila -->
+                <tr>
+                  <td>
+                    <textarea
+                      id="paso4actividad"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="10"
+                      maxlength="340"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso4riesgo1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+
+                    <textarea
+                      id="paso4riesgo2"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+
+                    <textarea
+                      id="paso4riesgo3"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso4nivel1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                    <textarea
+                      id="paso4nivel2"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                    <textarea
+                      id="paso4nivel3"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso4control1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 300px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                    <textarea
+                    id="paso4control2"
+                    class="form-control"
+                    style="
+                      resize: none;
+                      font-size: 12px;
+                      width: 300px;
+                      height: auto;
+                      overflow: hidden;
+                    "
+                    rows="3"
+                    maxlength="100"
+                  ></textarea>
+                  <textarea
+                  id="paso4control3"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso4seguridad1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 300px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                    <textarea
+                    id="paso4seguridad2"
+                    class="form-control"
+                    style="
+                      resize: none;
+                      font-size: 12px;
+                      width: 300px;
+                      height: auto;
+                      overflow: hidden;
+                    "
+                    rows="3"
+                    maxlength="100"
+                  ></textarea>
+                  <textarea
+                  id="paso4seguridad3"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                  id="paso4soporte1"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                <textarea
+                id="paso4soporte2"
+                class="form-control"
+                style="
+                  resize: none;
+                  font-size: 12px;
+                  width: 300px;
+                  height: auto;
+                  overflow: hidden;
+                "
+                rows="3"
+                maxlength="100"
+              ></textarea>
+              <textarea
+                  id="paso4soporte3"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                  </td>
+                </tr>
+                <!-- Quinta fila -->
+                <tr>
+                  <td>
+                    <textarea
+                      id="paso5actividad"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="10"
+                      maxlength="340"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso5riesgo1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+
+                    <textarea
+                      id="paso5riesgo2"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+
+                    <textarea
+                      id="paso5riesgo3"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso5nivel1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                    <textarea
+                      id="paso5nivel2"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                    <textarea
+                      id="paso5nivel3"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso5control1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 300px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                    <textarea
+                    id="paso5control2"
+                    class="form-control"
+                    style="
+                      resize: none;
+                      font-size: 12px;
+                      width: 300px;
+                      height: auto;
+                      overflow: hidden;
+                    "
+                    rows="3"
+                    maxlength="100"
+                  ></textarea>
+                  <textarea
+                  id="paso5control3"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso5seguridad1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 300px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                    <textarea
+                    id="paso5seguridad2"
+                    class="form-control"
+                    style="
+                      resize: none;
+                      font-size: 12px;
+                      width: 300px;
+                      height: auto;
+                      overflow: hidden;
+                    "
+                    rows="3"
+                    maxlength="100"
+                  ></textarea>
+                  <textarea
+                  id="paso5seguridad3"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                  id="paso5soporte1"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                <textarea
+                id="paso5soporte2"
+                class="form-control"
+                style="
+                  resize: none;
+                  font-size: 12px;
+                  width: 300px;
+                  height: auto;
+                  overflow: hidden;
+                "
+                rows="3"
+                maxlength="100"
+              ></textarea>
+              <textarea
+                  id="paso5soporte3"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                  </td>
+                </tr>
+                <!-- Sexta fila -->
+                <tr>
+                  <td>
+                    <textarea
+                      id="paso6actividad"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="10"
+                      maxlength="340"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso6riesgo1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+
+                    <textarea
+                      id="paso6riesgo2"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+
+                    <textarea
+                      id="paso6riesgo3"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 250px;
+                        height: auto;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso6nivel1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                    <textarea
+                      id="paso6nivel2"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                    <textarea
+                      id="paso6nivel3"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 16px;
+                        width: 150px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="2"
+                      maxlength="20"
+                    ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso6control1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 300px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                    <textarea
+                    id="paso6control2"
+                    class="form-control"
+                    style="
+                      resize: none;
+                      font-size: 12px;
+                      width: 300px;
+                      height: auto;
+                      overflow: hidden;
+                    "
+                    rows="3"
+                    maxlength="100"
+                  ></textarea>
+                  <textarea
+                  id="paso6control3"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                      id="paso6seguridad1"
+                      class="form-control"
+                      style="
+                        resize: none;
+                        font-size: 12px;
+                        width: 300px;
+                        height: auto;
+                        overflow: hidden;
+                      "
+                      rows="3"
+                      maxlength="100"
+                    ></textarea>
+                    <textarea
+                    id="paso6seguridad2"
+                    class="form-control"
+                    style="
+                      resize: none;
+                      font-size: 12px;
+                      width: 300px;
+                      height: auto;
+                      overflow: hidden;
+                    "
+                    rows="3"
+                    maxlength="100"
+                  ></textarea>
+                  <textarea
+                  id="paso6seguridad3"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                  </td>
+                  <td>
+                    <textarea
+                    id="paso6soporte1"
+                    class="form-control"
+                    style="
+                      resize: none;
+                      font-size: 12px;
+                      width: 300px;
+                      height: auto;
+                      overflow: hidden;
+                    "
+                    rows="3"
+                    maxlength="100"
+                  ></textarea>
+                  <textarea
+                  id="paso6soporte2"
+                  class="form-control"
+                  style="
+                    resize: none;
+                    font-size: 12px;
+                    width: 300px;
+                    height: auto;
+                    overflow: hidden;
+                  "
+                  rows="3"
+                  maxlength="100"
+                ></textarea>
+                <textarea
+                    id="paso6soporte3"
+                    class="form-control"
+                    style="
+                      resize: none;
+                      font-size: 12px;
+                      width: 300px;
+                      height: auto;
+                      overflow: hidden;
+                    "
+                    rows="3"
+                    maxlength="100"
+                  ></textarea>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <script>
+              // Función para limitar los caracteres en los textareas
+              function limitTextareaCount(textarea) {
+                const maxChars = 99;
+                const length = textarea.value.length;
+
+                if (length > maxChars) {
+                  alert("Se ha superado el límite de 100 caracteres.");
+                  textarea.value = textarea.value.substring(0, maxChars);
+                }
+              }
+
+              // IDs de todos los textareas a los que se aplicará la limitación
+              const textareasIds = [
+                "paso1riesgo1",
+                "paso1riesgo2",
+                "paso1riesgo3",
+                "paso2riesgo1",
+                "paso2riesgo2",
+                "paso2riesgo3",
+                "paso3riesgo1",
+                "paso3riesgo2",
+                "paso3riesgo3",
+                "paso4riesgo1",
+                "paso4riesgo2",
+                "paso4riesgo3",
+                "paso5riesgo1",
+                "paso5riesgo2",
+                "paso5riesgo3",
+                "paso6riesgo1",
+                "paso6riesgo2",
+                "paso6riesgo3",
+              ];
+
+              // Aplicar el evento 'input' a cada textarea
+              textareasIds.forEach((id) => {
+                const textarea = document.getElementById(id);
+                if (textarea) {
+                  textarea.addEventListener("input", function () {
+                    limitTextareaCount(this);
+                  });
+                }
+              });
+            </script>
+
+            <script>
+              // Función para limitar los caracteres en los inputs
+              function limitInputCount(input) {
+                const maxChars = 18;
+                const length = input.value.length;
+
+                if (length > maxChars) {
+                  alert("Se ha superado el límite de 20 caracteres.");
+                  input.value = input.value.substring(0, maxChars);
+                }
+              }
+
+              // IDs de todos los inputs a los que se aplicará la limitación
+              const inputIds = [
+                "paso1nivel1",
+                "paso1nivel2",
+                "paso1nivel3",
+                "paso2nivel1",
+                "paso2nivel2",
+                "paso2nivel3",
+                "paso3nivel1",
+                "paso3nivel2",
+                "paso3nivel3",
+                "paso4nivel1",
+                "paso4nivel2",
+                "paso4nivel3",
+                "paso5nivel1",
+                "paso5nivel2",
+                "paso5nivel3",
+                "paso6nivel1",
+                "paso6nivel2",
+                "paso6nivel3",
+              ];
+
+              // Aplicar el evento 'input' a cada input
+              window.onload = function () {
+                inputIds.forEach((id) => {
+                  const input = document.getElementById(id);
+                  if (input) {
+                    input.addEventListener("input", function () {
+                      limitInputCount(this);
+                    });
+                  }
+                });
+              };
+            </script>
+            <script>
+              // Función para limitar los caracteres en los inputs de "seguridad" y "soporte"
+              function limitSeguridadSoporteInputCount(input) {
+                const maxChars = 99;
+                const length = input.value.length;
+
+                if (length > maxChars) {
+                  alert("Se ha superado el límite de 100 caracteres.");
+                  input.value = input.value.substring(0, maxChars);
+                }
+              }
+
+              // IDs de todos los inputs de seguridad y soporte a los que se aplicará la limitación
+              const seguridadSoporteInputIds = [
+                "paso1control1",
+                "paso1control2",
+                "paso1control3",
+                "paso2control1",
+                "paso2control2",
+                "paso2control3",
+                "paso3control1",
+                "paso3control2",
+                "paso3control3",
+                "paso4control1",
+                "paso4control2",
+                "paso4control3",
+                "paso5control1",
+                "paso5control2",
+                "paso5control3",
+                "paso6control1",
+                "paso6control2",
+                "paso6control3",
+                "paso1seguridad1",
+                "paso1seguridad2",
+                "paso1seguridad3",
+                "paso2seguridad1",
+                "paso2seguridad2",
+                "paso2seguridad3",
+                "paso3seguridad1",
+                "paso3seguridad2",
+                "paso3seguridad3",
+                "paso4seguridad1",
+                "paso4seguridad2",
+                "paso4seguridad3",
+                "paso5seguridad1",
+                "paso5seguridad2",
+                "paso5seguridad3",
+                "paso6seguridad1",
+                "paso6seguridad2",
+                "paso6seguridad3",
+                "paso1soporte1",
+                "paso1soporte2",
+                "paso1soporte3",
+                "paso2soporte1",
+                "paso2soporte2",
+                "paso2soporte3",
+                "paso3soporte1",
+                "paso3soporte2",
+                "paso3soporte3",
+                "paso4soporte1",
+                "paso4soporte2",
+                "paso4soporte3",
+                "paso5soporte1",
+                "paso5soporte2",
+                "paso5soporte3",
+                "paso6soporte1",
+                "paso6soporte2",
+                "paso6soporte3",
+              ];
+
+              // Aplicar el evento 'input' a cada input de seguridad y soporte
+              window.onload = function () {
+                seguridadSoporteInputIds.forEach((id) => {
+                  const input = document.getElementById(id);
+                  if (input) {
+                    input.addEventListener("input", function () {
+                      limitSeguridadSoporteInputCount(this);
+                    });
+                  }
+                });
+              };
+            </script>
+
+            <button type="submit" class="btn btn-primary mb-4">
+              Generar PDF
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
